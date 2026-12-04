@@ -1,0 +1,81 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:2:1-25:12
+	package
+		INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.RECEIVE_SMS
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:3:5-70
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:3:22-67
+uses-permission#android.permission.SEND_SMS
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:4:5-67
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:4:22-64
+uses-permission#android.permission.READ_PHONE_STATE
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:5:5-75
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:5:22-72
+uses-feature#android.hardware.telephony
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:6:5-87
+	android:required
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:6:61-84
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:6:19-60
+application
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:8:5-24:19
+INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:8:5-24:19
+	android:extractNativeLibs
+		INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml
+	android:label
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:9:9-38
+	android:theme
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:10:9-74
+activity#com.example.otpforwarder.MainActivity
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:11:9-16:20
+	android:exported
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:11:48-71
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:11:19-47
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:12:13-15:29
+action#android.intent.action.MAIN
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:13:17-69
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:13:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:14:17-77
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:14:27-74
+receiver#com.example.otpforwarder.SmsReceiver
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:18:9-23:20
+	android:exported
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:18:47-70
+	android:permission
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:19:13-66
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:18:19-46
+intent-filter#action:name:android.provider.Telephony.SMS_RECEIVED
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:20:13-22:29
+	android:priority
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:20:28-50
+action#android.provider.Telephony.SMS_RECEIVED
+ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:21:17-82
+	android:name
+		ADDED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:21:25-79
+uses-sdk
+INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml
+INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml

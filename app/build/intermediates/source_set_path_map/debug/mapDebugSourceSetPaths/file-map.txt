@@ -1,0 +1,7 @@
+com.example.otpforwarder.app-pngs-0 /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/build/generated/res/pngs/debug
+com.example.otpforwarder.app-resValues-1 /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/build/generated/res/resValues/debug
+com.example.otpforwarder.app-packageDebugResources-2 /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.example.otpforwarder.app-packageDebugResources-3 /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.example.otpforwarder.app-debug-4 /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.example.otpforwarder.app-debug-5 /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/debug/res
+com.example.otpforwarder.app-main-6 /Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/res

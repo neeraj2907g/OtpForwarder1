@@ -1,0 +1,73 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.otpforwarder"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+11-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:3:5-70
+11-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:3:22-67
+12    <uses-permission android:name="android.permission.SEND_SMS" />
+12-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:4:5-67
+12-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:4:22-64
+13    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+13-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:5:5-75
+13-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:5:22-72
+14
+15    <uses-feature
+15-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:6:5-87
+16        android:name="android.hardware.telephony"
+16-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:6:19-60
+17        android:required="true" />
+17-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:6:61-84
+18
+19    <application
+19-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:8:5-24:19
+20        android:debuggable="true"
+21        android:extractNativeLibs="false"
+22        android:label="OTP Forwarder"
+22-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:9:9-38
+23        android:testOnly="true"
+24        android:theme="@android:style/Theme.Material.Light.DarkActionBar" >
+24-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:10:9-74
+25        <activity
+25-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:11:9-16:20
+26            android:name="com.example.otpforwarder.MainActivity"
+26-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:11:19-47
+27            android:exported="true" >
+27-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:11:48-71
+28            <intent-filter>
+28-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:12:13-15:29
+29                <action android:name="android.intent.action.MAIN" />
+29-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:13:17-69
+29-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:13:25-66
+30
+31                <category android:name="android.intent.category.LAUNCHER" />
+31-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:14:17-77
+31-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:14:27-74
+32            </intent-filter>
+33        </activity>
+34        <!-- Only listens for incoming SMS. No SMS_DELIVER / default-SMS-app components. -->
+35        <receiver
+35-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:18:9-23:20
+36            android:name="com.example.otpforwarder.SmsReceiver"
+36-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:18:19-46
+37            android:exported="true"
+37-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:18:47-70
+38            android:permission="android.permission.BROADCAST_SMS" >
+38-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:19:13-66
+39            <intent-filter android:priority="999" >
+39-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:20:13-22:29
+39-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:20:28-50
+40                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+40-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:21:17-82
+40-->/Users/branch-co/AndroidStudioProjects/OtpForwarder/app/src/main/AndroidManifest.xml:21:25-79
+41            </intent-filter>
+42        </receiver>
+43    </application>
+44
+45</manifest>
