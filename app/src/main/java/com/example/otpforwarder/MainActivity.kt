@@ -20,7 +20,7 @@ class MainActivity : Activity() {
         }
 
         val info = TextView(this).apply {
-            text = "Forwards OTP SMS from HDFC credit card and Zaggle to the number below."
+            text = "Forwards the OTP from HDFC credit card and Zaggle SMS to the number below."
         }
         val number = EditText(this).apply {
             hint = "Wife's number, e.g. +919876543210"
@@ -39,7 +39,10 @@ class MainActivity : Activity() {
                     .putBoolean(SmsReceiver.KEY_ENABLED, enabled.isChecked)
                     .apply()
                 requestPermissions(
-                    arrayOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.SEND_SMS, Manifest.permission.READ_PHONE_STATE
+                    arrayOf(
+                        Manifest.permission.RECEIVE_SMS,
+                        Manifest.permission.SEND_SMS,
+                        Manifest.permission.READ_PHONE_STATE
                     ), 1
                 )
                 Toast.makeText(this@MainActivity, "Saved", Toast.LENGTH_SHORT).show()

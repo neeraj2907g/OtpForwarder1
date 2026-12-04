@@ -8,8 +8,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Telephony
 import android.telephony.SmsManager
-import android.util.Log
 import android.telephony.SubscriptionManager
+import android.util.Log
 
 class SmsReceiver : BroadcastReceiver() {
 
@@ -21,36 +21,23 @@ class SmsReceiver : BroadcastReceiver() {
         val sender = parts[0].originatingAddress ?: ""
         val body = parts.joinToString("") { it.messageBody ?: "" }
 
-        Log.i("OtpForwarder", "Received SMS from $sender. Body: $body")
-        if (!shouldForward(sender, body)) {
-            Log.d("OtpForwarder", "Message does not match forwarding criteria.")
-            return
-        }
+        if (!shouldForward(sender, body)) return
 
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (!prefs.getBoolean(KEY_ENABLED, true)) {
-            Log.d("OtpForwarder", "Forwarding is disabled in settings.")
-            return
-        }
+        if (!prefs.getBoolean(KEY_ENABLED, true)) return
         val to = prefs.getString(KEY_NUMBER, "").orEmpty().trim()
-        if (to.isEmpty()) {
-            Log.d("OtpForwarder", "Target forwarding number is empty.")
-            return
-        }
+        if (to.isEmpty()) return
         if (context.checkSelfPermission(Manifest.permission.SEND_SMS)
-            != PackageManager.PERMISSION_GRANTED) {
-            Log.w("OtpForwarder", "SEND_SMS permission not granted.")
-            return
-        }
+            != PackageManager.PERMISSION_GRANTED) return
+
+        val otp = extractOtp(body) ?: return
+        val message = "---$otp---"
 
         try {
-            Log.i("OtpForwarder", "Attempting to forward SMS to $to via SIM slot $SEND_SIM_SLOT")
             val sms = smsManagerForSlot(context, SEND_SIM_SLOT)
-            val smsParts = sms.divideMessage(body)
-            sms.sendMultipartTextMessage(to, null, smsParts, null, null)
-            Log.i("OtpForwarder", "Multipart SMS send requested successfully.")
+            sms.sendMultipartTextMessage(to, null, sms.divideMessage(message), null, null)
         } catch (e: Exception) {
-            Log.e("OtpForwarder", "Forward failed with exception", e)
+            Log.e("OtpForwarder", "Forward failed", e)
         }
     }
 
@@ -63,22 +50,13 @@ class SmsReceiver : BroadcastReceiver() {
             @Suppress("MissingPermission")
             subId = sm.getActiveSubscriptionInfoForSimSlotIndex(slot)?.subscriptionId ?: invalid
         }
-        Log.d("OtpForwarder", "SIM slot $slot resolved subscription ID: $subId")
         return when {
-            subId == invalid -> {
-                Log.d("OtpForwarder", "Subscription ID invalid for slot $slot, using default SmsManager")
-                if (Build.VERSION.SDK_INT >= 31)
-                    context.getSystemService(SmsManager::class.java)
-                else @Suppress("DEPRECATION") SmsManager.getDefault()
-            }
-            Build.VERSION.SDK_INT >= 31 -> {
-                Log.d("OtpForwarder", "Using SmsManager for subscription ID $subId")
+            subId == invalid -> if (Build.VERSION.SDK_INT >= 31)
+                context.getSystemService(SmsManager::class.java)
+            else @Suppress("DEPRECATION") SmsManager.getDefault()   // fallback: default SIM
+            Build.VERSION.SDK_INT >= 31 ->
                 context.getSystemService(SmsManager::class.java).createForSubscriptionId(subId)
-            }
-            else -> {
-                Log.d("OtpForwarder", "Using deprecated SmsManager for subscription ID $subId")
-                @Suppress("DEPRECATION") SmsManager.getSmsManagerForSubscriptionId(subId)
-            }
+            else -> @Suppress("DEPRECATION") SmsManager.getSmsManagerForSubscriptionId(subId)
         }
     }
 
@@ -86,7 +64,7 @@ class SmsReceiver : BroadcastReceiver() {
         const val PREFS = "otp_forwarder"
         const val KEY_NUMBER = "wife_number"
         const val KEY_ENABLED = "enabled"
-        const val SEND_SIM_SLOT = 0
+        const val SEND_SIM_SLOT = 1   // 0 = SIM 1, 1 = SIM 2
 
         private val OTP = Regex("(?i)\\b(otp|one[- ]time password|verification code)\\b")
 
@@ -95,8 +73,23 @@ class SmsReceiver : BroadcastReceiver() {
             val s = sender.uppercase()
             val b = body.lowercase()
             val hdfcCard = s.contains("HDFC") && b.contains("card")
-            val zaggle = s.contains("ZOKUDO") || b.contains("zokudo")
+            val zaggle = s.contains("Zokudo") || b.contains("zokudo")
             return hdfcCard || zaggle
+        }
+
+        fun extractOtp(body: String): String? {
+            val patterns = listOf(
+                // "123456 is the OTP for ..."
+                Regex("(?i)\\b(\\d{4,8})\\b\\s+(?:is|as)\\s+(?:the\\s+|your\\s+)?(?:otp|one[- ]time password|verification code)"),
+                // "OTP is 123456", "OTP for ... : 123456"
+                Regex("(?i)(?:otp|one[- ]time password|verification code)\\D{0,40}?\\b(\\d{4,8})\\b"),
+                // fallback: first standalone 4-8 digit number
+                Regex("\\b(\\d{4,8})\\b")
+            )
+            for (p in patterns) {
+                p.find(body)?.let { return it.groupValues[1] }
+            }
+            return null
         }
     }
 }

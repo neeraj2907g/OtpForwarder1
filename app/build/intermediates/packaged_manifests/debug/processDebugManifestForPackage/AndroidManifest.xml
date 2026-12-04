@@ -20,7 +20,6 @@
         android:debuggable="true"
         android:extractNativeLibs="false"
         android:label="OTP Forwarder"
-        android:testOnly="true"
         android:theme="@android:style/Theme.Material.Light.DarkActionBar" >
         <activity
             android:name="com.example.otpforwarder.MainActivity"
